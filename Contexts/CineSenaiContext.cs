@@ -12,222 +12,205 @@ public partial class CineSenaiContext : DbContext
     {
     }
 
-    public virtual DbSet<Assentos> Assentos { get; set; }
+    public virtual DbSet<Assento> Assento { get; set; }
 
-    public virtual DbSet<Avaliacoes> Avaliacoes { get; set; }
+    public virtual DbSet<Avaliacao> Avaliacao { get; set; }
 
-    public virtual DbSet<Filmes> Filmes { get; set; }
+    public virtual DbSet<Filme> Filme { get; set; }
 
-    public virtual DbSet<Reservas> Reservas { get; set; }
+    public virtual DbSet<Reserva> Reserva { get; set; }
 
-    public virtual DbSet<Salas> Salas { get; set; }
+    public virtual DbSet<ReservaAssento> ReservaAssento { get; set; }
 
-    public virtual DbSet<Sessoes> Sessoes { get; set; }
+    public virtual DbSet<Sala> Sala { get; set; }
 
-    public virtual DbSet<Usuarios> Usuarios { get; set; }
+    public virtual DbSet<Sessao> Sessao { get; set; }
+
+    public virtual DbSet<Usuario> Usuario { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<Assentos>(entity =>
+        modelBuilder.Entity<Assento>(entity =>
         {
-            entity.ToTable("assentos");
+            entity.HasKey(e => e.IdAssento);
 
-            entity.HasIndex(e => new { e.SalaId, e.Fileira, e.Numero }, "UQ_assentos_sala_fileira_numero").IsUnique();
+            entity.HasIndex(e => new { e.IdSala, e.Fileira, e.Numero }, "UQ_Assento_Sala_Fileira_Numero").IsUnique();
 
-            entity.Property(e => e.Id)
-                .ValueGeneratedNever()
-                .HasColumnName("id");
+            entity.Property(e => e.IdAssento).HasColumnName("Id_assento");
             entity.Property(e => e.Fileira)
-                .HasMaxLength(1)
+                .HasMaxLength(4)
+                .IsUnicode(false)
+                .IsFixedLength();
+            entity.Property(e => e.IdSala).HasColumnName("Id_sala");
+
+            entity.HasOne(d => d.IdSalaNavigation).WithMany(p => p.Assento)
+                .HasForeignKey(d => d.IdSala)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Assento_Sala");
+        });
+
+        modelBuilder.Entity<Avaliacao>(entity =>
+        {
+            entity.HasKey(e => e.IdAvaliacao);
+
+            entity.Property(e => e.IdAvaliacao).HasColumnName("Id_avaliacao");
+            entity.Property(e => e.Comentario)
+                .HasMaxLength(200)
+                .IsUnicode(false);
+            entity.Property(e => e.CriadoEm)
+                .HasColumnType("datetime")
+                .HasColumnName("Criado_em");
+            entity.Property(e => e.IdFilme).HasColumnName("Id_filme");
+            entity.Property(e => e.IdUsuario).HasColumnName("Id_usuario");
+            entity.Property(e => e.Nota).HasColumnType("decimal(3, 1)");
+
+            entity.HasOne(d => d.IdFilmeNavigation).WithMany(p => p.Avaliacao)
+                .HasForeignKey(d => d.IdFilme)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Avaliacao_Filme");
+
+            entity.HasOne(d => d.IdUsuarioNavigation).WithMany(p => p.Avaliacao)
+                .HasForeignKey(d => d.IdUsuario)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Avaliacao_Usuario");
+        });
+
+        modelBuilder.Entity<Filme>(entity =>
+        {
+            entity.HasKey(e => e.IdFilme);
+
+            entity.Property(e => e.IdFilme).HasColumnName("Id_filme");
+            entity.Property(e => e.ClassificacaoIndicativa)
+                .HasMaxLength(10)
                 .IsUnicode(false)
                 .IsFixedLength()
-                .HasColumnName("fileira");
-            entity.Property(e => e.Numero).HasColumnName("numero");
-            entity.Property(e => e.SalaId).HasColumnName("sala_id");
-
-            entity.HasOne(d => d.Sala).WithMany(p => p.Assentos)
-                .HasForeignKey(d => d.SalaId)
-                .HasConstraintName("FK_assentos_salas");
-        });
-
-        modelBuilder.Entity<Avaliacoes>(entity =>
-        {
-            entity.ToTable("avaliacoes");
-
-            entity.HasIndex(e => new { e.FilmeId, e.UsuarioId }, "UQ_avaliacoes_filme_usuario").IsUnique();
-
-            entity.Property(e => e.Id)
-                .ValueGeneratedNever()
-                .HasColumnName("id");
-            entity.Property(e => e.Comentario)
-                .HasMaxLength(1000)
-                .HasColumnName("comentario");
-            entity.Property(e => e.CriadoEm)
-                .HasPrecision(0)
-                .HasColumnName("criado_em");
-            entity.Property(e => e.FilmeId).HasColumnName("filme_id");
-            entity.Property(e => e.Nota).HasColumnName("nota");
-            entity.Property(e => e.UsuarioId).HasColumnName("usuario_id");
-
-            entity.HasOne(d => d.Filme).WithMany(p => p.Avaliacoes)
-                .HasForeignKey(d => d.FilmeId)
-                .HasConstraintName("FK_avaliacoes_filmes");
-
-            entity.HasOne(d => d.Usuario).WithMany(p => p.Avaliacoes)
-                .HasForeignKey(d => d.UsuarioId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_avaliacoes_usuarios");
-        });
-
-        modelBuilder.Entity<Filmes>(entity =>
-        {
-            entity.ToTable("filmes");
-
-            entity.Property(e => e.Id)
-                .ValueGeneratedNever()
-                .HasColumnName("id");
+                .HasColumnName("Classificacao_indicativa");
             entity.Property(e => e.Descricao)
-                .HasMaxLength(2000)
-                .HasColumnName("descricao");
-            entity.Property(e => e.DuracaoMinutos).HasColumnName("duracao_minutos");
+                .HasMaxLength(200)
+                .IsUnicode(false);
+            entity.Property(e => e.DuracaoMinutos).HasColumnName("Duracao_minutos");
             entity.Property(e => e.Genero)
                 .HasMaxLength(20)
+                .IsUnicode(false);
+            entity.Property(e => e.NomeFilme)
+                .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasColumnName("genero");
-            entity.Property(e => e.Titulo)
-                .HasMaxLength(200)
-                .HasColumnName("titulo");
+                .HasColumnName("Nome_filme");
             entity.Property(e => e.UrlPoster)
-                .HasMaxLength(500)
+                .HasMaxLength(200)
                 .IsUnicode(false)
                 .HasColumnName("url_poster");
         });
 
-        modelBuilder.Entity<Reservas>(entity =>
+        modelBuilder.Entity<Reserva>(entity =>
         {
-            entity.ToTable("reservas");
-
-            entity.Property(e => e.Id)
-                .ValueGeneratedNever()
-                .HasColumnName("id");
+            entity.Property(e => e.ReservaId).HasColumnName("reserva_id");
             entity.Property(e => e.CriadoEm)
                 .HasPrecision(0)
-                .HasColumnName("criado_em");
-            entity.Property(e => e.PrecoUnitario)
-                .HasColumnType("decimal(8, 2)")
-                .HasColumnName("preco_unitario");
-            entity.Property(e => e.SessaoId).HasColumnName("sessao_id");
+                .HasColumnName("Criado_em");
+            entity.Property(e => e.IdSessao).HasColumnName("Id_sessao");
+            entity.Property(e => e.IdUsuario).HasColumnName("Id_usuario");
+            entity.Property(e => e.PrecoTotal)
+                .HasColumnType("decimal(10, 2)")
+                .HasColumnName("Preco_total");
             entity.Property(e => e.Status)
-                .HasMaxLength(10)
+                .HasMaxLength(20)
+                .IsUnicode(false);
+
+            entity.HasOne(d => d.IdSessaoNavigation).WithMany(p => p.Reserva)
+                .HasForeignKey(d => d.IdSessao)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Reserva_Sessao");
+
+            entity.HasOne(d => d.IdUsuarioNavigation).WithMany(p => p.Reserva)
+                .HasForeignKey(d => d.IdUsuario)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Reserva_Usuario");
+        });
+
+        modelBuilder.Entity<ReservaAssento>(entity =>
+        {
+            entity.HasKey(e => e.IdReservaAssento);
+
+            entity.ToTable("Reserva_Assento");
+
+            entity.HasIndex(e => new { e.IdReserva, e.IdAssento }, "UQ_Reserva_Assento").IsUnique();
+
+            entity.Property(e => e.IdReservaAssento).HasColumnName("Id_reserva_assento");
+            entity.Property(e => e.IdAssento).HasColumnName("Id_assento");
+            entity.Property(e => e.IdReserva).HasColumnName("Id_reserva");
+
+            entity.HasOne(d => d.IdAssentoNavigation).WithMany(p => p.ReservaAssento)
+                .HasForeignKey(d => d.IdAssento)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Reserva_Assento_Assento");
+
+            entity.HasOne(d => d.IdReservaNavigation).WithMany(p => p.ReservaAssento)
+                .HasForeignKey(d => d.IdReserva)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Reserva_Assento_Reserva");
+        });
+
+        modelBuilder.Entity<Sala>(entity =>
+        {
+            entity.HasKey(e => e.IdSala);
+
+            entity.Property(e => e.IdSala).HasColumnName("Id_sala");
+            entity.Property(e => e.AssentosPorFileira).HasColumnName("Assentos_por_fileira");
+            entity.Property(e => e.NomeSala)
+                .HasMaxLength(4)
                 .IsUnicode(false)
-                .HasColumnName("status");
-            entity.Property(e => e.UsuarioId).HasColumnName("usuario_id");
-
-            entity.HasOne(d => d.Sessao).WithMany(p => p.Reservas)
-                .HasForeignKey(d => d.SessaoId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_reservas_sessoes");
-
-            entity.HasOne(d => d.Usuario).WithMany(p => p.Reservas)
-                .HasForeignKey(d => d.UsuarioId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_reservas_usuarios");
-
-            entity.HasMany(d => d.Assento).WithMany(p => p.Reserva)
-                .UsingEntity<Dictionary<string, object>>(
-                    "ReservaAssentos",
-                    r => r.HasOne<Assentos>().WithMany()
-                        .HasForeignKey("AssentoId")
-                        .OnDelete(DeleteBehavior.ClientSetNull)
-                        .HasConstraintName("FK_reserva_assentos_assentos"),
-                    l => l.HasOne<Reservas>().WithMany()
-                        .HasForeignKey("ReservaId")
-                        .HasConstraintName("FK_reserva_assentos_reservas"),
-                    j =>
-                    {
-                        j.HasKey("ReservaId", "AssentoId");
-                        j.ToTable("reserva_assentos");
-                        j.IndexerProperty<Guid>("ReservaId").HasColumnName("reserva_id");
-                        j.IndexerProperty<Guid>("AssentoId").HasColumnName("assento_id");
-                    });
+                .IsFixedLength()
+                .HasColumnName("Nome_sala");
+            entity.Property(e => e.TotalAssentos).HasColumnName("Total_assentos");
         });
 
-        modelBuilder.Entity<Salas>(entity =>
+        modelBuilder.Entity<Sessao>(entity =>
         {
-            entity.ToTable("salas");
+            entity.HasKey(e => e.IdSessao);
 
-            entity.HasIndex(e => e.Nome, "UQ_salas_nome").IsUnique();
+            entity.Property(e => e.IdSessao).HasColumnName("Id_sessao");
+            entity.Property(e => e.Fim).HasPrecision(0);
+            entity.Property(e => e.IdFilme).HasColumnName("Id_filme");
+            entity.Property(e => e.IdSala).HasColumnName("Id_sala");
+            entity.Property(e => e.Inicio).HasPrecision(0);
+            entity.Property(e => e.Preco).HasColumnType("decimal(10, 2)");
 
-            entity.Property(e => e.Id)
-                .ValueGeneratedNever()
-                .HasColumnName("id");
-            entity.Property(e => e.AssentosPorFileira).HasColumnName("assentos_por_fileira");
-            entity.Property(e => e.Fileiras).HasColumnName("fileiras");
-            entity.Property(e => e.Nome)
-                .HasMaxLength(50)
-                .HasColumnName("nome");
-            entity.Property(e => e.TotalAssentos).HasColumnName("total_assentos");
+            entity.HasOne(d => d.IdFilmeNavigation).WithMany(p => p.Sessao)
+                .HasForeignKey(d => d.IdFilme)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Sessao_Filme");
+
+            entity.HasOne(d => d.IdSalaNavigation).WithMany(p => p.Sessao)
+                .HasForeignKey(d => d.IdSala)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Sessao_Sala");
         });
 
-        modelBuilder.Entity<Sessoes>(entity =>
+        modelBuilder.Entity<Usuario>(entity =>
         {
-            entity.ToTable("sessoes");
+            entity.HasKey(e => e.IdUsuario);
 
-            entity.HasIndex(e => new { e.SalaId, e.Inicio }, "UQ_sessoes_sala_inicio").IsUnique();
+            entity.HasIndex(e => e.Email, "UQ_Usuario_Email").IsUnique();
 
-            entity.Property(e => e.Id)
-                .ValueGeneratedNever()
-                .HasColumnName("id");
-            entity.Property(e => e.FilmeId).HasColumnName("filme_id");
-            entity.Property(e => e.Fim)
-                .HasPrecision(0)
-                .HasColumnName("fim");
-            entity.Property(e => e.Inicio)
-                .HasPrecision(0)
-                .HasColumnName("inicio");
-            entity.Property(e => e.Preco)
-                .HasColumnType("decimal(8, 2)")
-                .HasColumnName("preco");
-            entity.Property(e => e.SalaId).HasColumnName("sala_id");
-
-            entity.HasOne(d => d.Filme).WithMany(p => p.Sessoes)
-                .HasForeignKey(d => d.FilmeId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_sessoes_filmes");
-
-            entity.HasOne(d => d.Sala).WithMany(p => p.Sessoes)
-                .HasForeignKey(d => d.SalaId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_sessoes_salas");
-        });
-
-        modelBuilder.Entity<Usuarios>(entity =>
-        {
-            entity.ToTable("usuarios");
-
-            entity.HasIndex(e => e.Email, "UQ_usuarios_email").IsUnique();
-
-            entity.Property(e => e.Id)
-                .ValueGeneratedNever()
-                .HasColumnName("id");
+            entity.Property(e => e.IdUsuario).HasColumnName("Id_usuario");
             entity.Property(e => e.Cargo)
-                .HasMaxLength(10)
-                .IsUnicode(false)
-                .HasColumnName("cargo");
+                .HasMaxLength(20)
+                .IsUnicode(false);
             entity.Property(e => e.CriadoEm)
                 .HasPrecision(0)
-                .HasColumnName("criado_em");
+                .HasColumnName("Criado_em");
             entity.Property(e => e.Email)
-                .HasMaxLength(254)
-                .IsUnicode(false)
-                .HasColumnName("email");
-            entity.Property(e => e.Nome)
                 .HasMaxLength(100)
-                .HasColumnName("nome");
+                .IsUnicode(false);
+            entity.Property(e => e.NomeUsuario)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasColumnName("Nome_usuario");
             entity.Property(e => e.SenhaHash)
-                .HasMaxLength(100)
+                .HasMaxLength(255)
                 .IsUnicode(false)
-                .HasColumnName("senha_hash");
+                .HasColumnName("Senha_hash");
         });
 
         OnModelCreatingPartial(modelBuilder);

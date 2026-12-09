@@ -32,7 +32,7 @@ namespace API_CINESENAI.Controllers
         [HttpGet("{id}")]
         public IActionResult BuscarPorId(Guid id)
         {
-            Usuarios? usuario = _usuarioRepository.BuscarPorId(id);
+            Usuario? usuario = _usuarioRepository.BuscarPorId(id);
 
             if (usuario == null)
                 return NotFound(new { mensagem = "Usuário não encontrado." }); // 404
@@ -48,9 +48,9 @@ namespace API_CINESENAI.Controllers
             if (_usuarioRepository.BuscarPorEmail(dto.Email) != null)
                 return Conflict(new { mensagem = "E-mail já cadastrado." }); // 409
 
-            var usuario = new Usuarios
+            var usuario = new Usuario
             {
-                Nome = dto.Nome,
+                NomeUsuario = dto.Nome,
                 Email = dto.Email,
                 Cargo = dto.Cargo
             };
@@ -66,9 +66,9 @@ namespace API_CINESENAI.Controllers
             if (_usuarioRepository.BuscarPorId(id) == null)
                 return NotFound(new { mensagem = "Usuário não encontrado." });
 
-            var usuario = new Usuarios
+            var usuario = new Usuario
             {
-                Nome = dto.Nome,
+                NomeUsuario = dto.Nome,
                 Email = dto.Email,
                 Cargo = dto.Cargo
             };
@@ -98,10 +98,10 @@ namespace API_CINESENAI.Controllers
         }
 
         // Converte a entidade para o DTO de resposta (esconde a senha)
-        private static UsuarioRespostaDTO ParaResposta(Usuarios u) => new()
+        private static UsuarioRespostaDTO ParaResposta(Usuario u) => new()
         {
-            Id = u.Id,
-            Nome = u.Nome,
+            Id = u.IdUsuario,
+            Nome = u.NomeUsuario,
             Email = u.Email,
             Cargo = u.Cargo,
             CriadoEm = u.CriadoEm

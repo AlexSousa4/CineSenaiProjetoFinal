@@ -4,16 +4,18 @@ namespace API_CINESENAI.Interfaces
 {
     public interface ISessaoRepository
     {
-        List<Sessoes> ListarTodasSessoes();
+        List<Sessao> ListarTodasSessoes();
 
-        Sessoes? BuscarFilmePorID(Guid id);
-        Sessoes? BuscarSessaoPorID(Guid id);
+        Sessao? BuscarFilmePorID(Guid id);
+        Sessao BuscarSessaoPorID(Guid id);
 
-        Sessoes? InicioFilme(DateTime inicio);
+        Sessao BuscarAssentos(Assento assento);
 
-        Sessoes? FinalFilme(DateTime fim);
+        void CriarSessoes (Filme id, Sala idSala, Sessao inicioSessao, Sessao fimSessao, Sessao preco );
 
-        Sessoes? Preco(decimal preco);
+        void Atualizar(int id, Filme filme);
+
+        void DeletarSessao(int id);
 
         
     }
