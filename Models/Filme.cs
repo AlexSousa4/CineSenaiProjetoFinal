@@ -5,7 +5,7 @@ namespace API_CINESENAI.Models;
 
 public partial class Filme
 {
-    public int IdFilme { get; set; }
+    public Guid IdFilme { get; set; }
 
     public string NomeFilme { get; set; } = null!;
 
