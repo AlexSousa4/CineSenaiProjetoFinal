@@ -1,9 +1,5 @@
 ﻿using API_CINESENAI.Contexts;
 using API_CINESENAI.Interfaces;
-using API_CINESENAI.Models;
-using API_CINESENAI.Contexts;
-using API_CINESENAI.Interfaces;
-using API_CINESENAI.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace API_CINESENAI.Repositories
