@@ -1,6 +1,14 @@
-﻿namespace API_CINESENAI.Models
+﻿using API_CINESENAI.Models;
+
+public partial class Avaliacao
 {
-    public class Avaliacao
-    {
-    }
+    public int IdAvaliacao { get; set; }
+    public Guid IdUsuario { get; set; }
+    public Guid IdFilme { get; set; }
+    public decimal Nota { get; set; }
+    public string? Comentario { get; set; }
+    public DateTime CriadoEm { get; set; }
+
+    public virtual Filme IdFilmeNavigation { get; set; } = null!;
+    public virtual Usuario IdUsuarioNavigation { get; set; } = null!;
 }
