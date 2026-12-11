@@ -11,7 +11,13 @@ public partial class Usuario
 
     public string Email { get; set; } = null!;
 
-    public string Senha { get; set; } = null!;
+    public string SenhaHash { get; set; } = null!;
 
-    public string Perfil { get; set; } = null!;
+    public string Cargo { get; set; } = null!;
+
+    public DateTime CriadoEm { get; set; }
+
+    public virtual ICollection<Avaliacao> Avaliacao { get; set; } = new List<Avaliacao>();
+
+    public virtual ICollection<Reserva> Reserva { get; set; } = new List<Reserva>();
 }

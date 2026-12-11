@@ -72,7 +72,7 @@ namespace API_CINESENAI.Repositories
 
             if (encontrado != null)
             {
-                encontrado.NomeUsuario = usuario.NomeUsuario;
+                encontrado.Nome = usuario.Nome;
                 encontrado.Email = usuario.Email;
                 encontrado.Cargo = usuario.Cargo;
                 encontrado.SenhaHash = _hasher.HashPassword(encontrado, senha);

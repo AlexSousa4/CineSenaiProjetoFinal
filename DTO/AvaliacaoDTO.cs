@@ -1,6 +1,6 @@
 ﻿public class AvaliacaoCadastroDTO
 {
-    public decimal Nota { get; set; }
+    public byte Nota { get; set; }
     public string? Comentario { get; set; }
 }
 

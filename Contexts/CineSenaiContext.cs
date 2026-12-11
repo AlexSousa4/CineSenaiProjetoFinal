@@ -60,17 +60,17 @@ public partial class CineSenaiContext : DbContext
             entity.Property(e => e.CriadoEm)
                 .HasColumnType("datetime")
                 .HasColumnName("Criado_em");
-            entity.Property(e => e.IdFilme).HasColumnName("Id_filme");
-            entity.Property(e => e.IdUsuario).HasColumnName("Id_usuario");
+            entity.Property(e => e.FilmeId).HasColumnName("Id_filme");
+            entity.Property(e => e.UsuarioId).HasColumnName("Id_usuario");
             entity.Property(e => e.Nota).HasColumnType("decimal(3, 1)");
 
             entity.HasOne(d => d.IdFilmeNavigation).WithMany(p => p.Avaliacao)
-                .HasForeignKey(d => d.IdFilme)
+                .HasForeignKey(d => d.FilmeId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Avaliacao_Filme");
 
             entity.HasOne(d => d.IdUsuarioNavigation).WithMany(p => p.Avaliacao)
-                .HasForeignKey(d => d.IdUsuario)
+                .HasForeignKey(d => d.UsuarioId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Avaliacao_Usuario");
         });
@@ -203,7 +203,7 @@ public partial class CineSenaiContext : DbContext
             entity.Property(e => e.Email)
                 .HasMaxLength(100)
                 .IsUnicode(false);
-            entity.Property(e => e.NomeUsuario)
+            entity.Property(e => e.Nome)
                 .HasMaxLength(50)
                 .IsUnicode(false)
                 .HasColumnName("Nome_usuario");

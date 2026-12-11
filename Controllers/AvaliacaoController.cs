@@ -52,8 +52,8 @@ namespace API_CINESENAI.Controllers
             var avaliacao = new Avaliacao
             {
                 // sem Id: o banco gera
-                IdUsuario = usuarioId,
-                IdFilme = filmeId,
+                UsuarioId = usuarioId,
+                FilmeId = filmeId,
                 Nota = dto.Nota,
                 Comentario = dto.Comentario,
                 CriadoEm = DateTime.Now
@@ -69,7 +69,7 @@ namespace API_CINESENAI.Controllers
             Id = a.IdAvaliacao,
             Nota = a.Nota,
             Comentario = a.Comentario,
-            UsuarioNome = a.IdUsuarioNavigation.NomeUsuario,
+            UsuarioNome = a.IdUsuarioNavigation.Nome,
             CriadoEm = a.CriadoEm
         };
     }

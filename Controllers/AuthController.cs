@@ -47,7 +47,7 @@ namespace API_CINESENAI.Controllers
 
             var usuario = new Usuario
             {
-                NomeUsuario = dto.Nome,
+                Nome = dto.Nome,
                 Email = dto.Email,
                 Cargo = "USUARIO" // todo cadastro público entra como USUARIO
             };
@@ -77,7 +77,7 @@ namespace API_CINESENAI.Controllers
             return new AuthRespostaDTO
             {
                 Token = new JsonWebTokenHandler().CreateToken(descricao),
-                Nome = usuario.NomeUsuario,
+                Nome = usuario.Nome,
                 Cargo = usuario.Cargo
             };
         }

@@ -50,7 +50,7 @@ namespace API_CINESENAI.Controllers
 
             var usuario = new Usuario
             {
-                NomeUsuario = dto.Nome,
+                Nome = dto.Nome,
                 Email = dto.Email,
                 Cargo = dto.Cargo
             };
@@ -68,7 +68,7 @@ namespace API_CINESENAI.Controllers
 
             var usuario = new Usuario
             {
-                NomeUsuario = dto.Nome,
+                Nome = dto.Nome,
                 Email = dto.Email,
                 Cargo = dto.Cargo
             };
@@ -101,7 +101,7 @@ namespace API_CINESENAI.Controllers
         private static UsuarioRespostaDTO ParaResposta(Usuario u) => new()
         {
             Id = u.IdUsuario,
-            Nome = u.NomeUsuario,
+            Nome = u.Nome,
             Email = u.Email,
             Cargo = u.Cargo,
             CriadoEm = u.CriadoEm

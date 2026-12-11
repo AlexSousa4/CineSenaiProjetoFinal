@@ -1,5 +1,6 @@
 ﻿using API_CINESENAI.Contexts;
 using API_CINESENAI.Interfaces;
+using API_CINESENAI.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace API_CINESENAI.Repositories
@@ -17,7 +18,7 @@ namespace API_CINESENAI.Repositories
         {
             return _context.Avaliacao
                 .Include(a => a.IdUsuarioNavigation)
-                .Where(a => a.IdFilme == filmeId)
+                .Where(a => a.FilmeId == filmeId)
                 .OrderByDescending(a => a.CriadoEm) // mais recentes primeiro
                 .ToList();
         }
@@ -29,7 +30,7 @@ namespace API_CINESENAI.Repositories
 
         public bool UsuarioJaAvaliou(Guid filmeId, Guid usuarioId)
         {
-            return _context.Avaliacao.Any(a => a.IdFilme == filmeId && a.IdUsuario == usuarioId);
+            return _context.Avaliacao.Any(a => a.FilmeId == filmeId && a.UsuarioId == usuarioId);
         }
 
         public void Cadastrar(Avaliacao avaliacao)
