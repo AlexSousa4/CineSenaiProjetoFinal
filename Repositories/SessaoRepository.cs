@@ -7,13 +7,17 @@ namespace API_CINESENAI.Repositories
 {
     public class SessaoRepository : ISessaoRepository
     {
+<<<<<<< HEAD
 
+=======
+>>>>>>> 9add4d97c56aea507a489817a1c04218a35e63a5
         private readonly CineSenaiContext _context;
 
         public SessaoRepository(CineSenaiContext context)
         {
             _context = context;
         }
+<<<<<<< HEAD
         public List<Assento> AssentosDaSala(Guid salaId)
         {
             return _context.Assento
@@ -84,6 +88,42 @@ namespace API_CINESENAI.Repositories
         public bool TemReservas(Guid id)
         {
             return _context.Reserva.Any(r => r.IdSessao == id);
+=======
+
+        public void Atualizar(int id, Filme filme)
+        {
+           
+        }
+
+        public Sessao BuscarAssentos(Assento assentos)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Sessao? BuscarFilmePorID(Guid id)
+        {
+            return _context.BuscarFilmePorID(id);
+        }
+
+        public Sessao BuscarSessaoPorID(Guid id)
+        {
+            return _context.BuscarSessaoPorID(id);
+        }
+
+        public void CriarSessao(Filme id, Sala idSala, Sessao inicioSessao, Sessao fimSessao, Sessao preco)
+        {
+            
+        }
+
+        public void DeletarSessao(int id)
+        {
+            throw new NotImplementedException();
+        }
+
+        public List<Sessao> ListarTodasSessoes()
+        {
+            throw new NotImplementedException();
+>>>>>>> 9add4d97c56aea507a489817a1c04218a35e63a5
         }
     }
 }
