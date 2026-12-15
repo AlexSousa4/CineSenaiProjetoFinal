@@ -9,7 +9,7 @@ public partial class ReservaAssento
 
     public int IdReserva { get; set; }
 
-    public int IdAssento { get; set; }
+    public Guid IdAssento { get; set; }
 
     public virtual Assento IdAssentoNavigation { get; set; } = null!;
 

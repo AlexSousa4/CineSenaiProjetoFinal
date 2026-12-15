@@ -7,11 +7,11 @@ public partial class Assento
 {
     public int IdAssento { get; set; }
 
-    public int IdSala { get; set; }
+    public Guid IdSala { get; set; }
 
     public string Fileira { get; set; } = null!;
 
-    public int Numero { get; set; }
+    public byte Numero { get; set; }
 
     public virtual Sala IdSalaNavigation { get; set; } = null!;
 
