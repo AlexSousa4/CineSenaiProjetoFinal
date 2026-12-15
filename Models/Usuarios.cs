@@ -3,9 +3,9 @@ using System.Collections.Generic;
 
 namespace API_CINESENAI.Models;
 
-public partial class Usuario
+public partial class Usuarios
 {
-    public Guid IdUsuario { get; set; }
+    public Guid Id { get; set; }
 
     public string Nome { get; set; } = null!;
 
@@ -17,7 +17,7 @@ public partial class Usuario
 
     public DateTime CriadoEm { get; set; }
 
-    public virtual ICollection<Avaliacao> Avaliacao { get; set; } = new List<Avaliacao>();
+    public virtual ICollection<Avaliacoes> Avaliacoes { get; set; } = new List<Avaliacoes>();
 
-    public virtual ICollection<Reserva> Reserva { get; set; } = new List<Reserva>();
+    public virtual ICollection<Reservas> Reservas { get; set; } = new List<Reservas>();
 }

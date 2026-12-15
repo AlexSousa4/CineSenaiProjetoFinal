@@ -1,10 +1,11 @@
-﻿using API_CINESENAI.Contexts;
+using API_CINESENAI.Contexts;
 using API_CINESENAI.Interfaces;
 using API_CINESENAI.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace API_CINESENAI.Repositories
 {
+    /// <summary>Avaliações dos filmes (sempre com o nome do usuário).</summary>
     public class AvaliacaoRepository : IAvaliacaoRepository
     {
         private readonly CineSenaiContext _context;
@@ -14,32 +15,36 @@ namespace API_CINESENAI.Repositories
             _context = context;
         }
 
-        public List<Avaliacao> ListarPorFilme(Guid filmeId)
+        // Mais recentes primeiro
+        public List<Avaliacoes> ListarPorFilme(Guid filmeId)
         {
-            return _context.Avaliacao
-                .Include(a => a.IdUsuarioNavigation)
+            return _context.Avaliacoes
+                .Include(a => a.Usuario)
                 .Where(a => a.FilmeId == filmeId)
-                .OrderByDescending(a => a.CriadoEm) // mais recentes primeiro
+                .OrderByDescending(a => a.CriadoEm)
                 .ToList();
         }
 
-        public bool FilmeExiste(Guid filmeId)
+        public Avaliacoes? BuscarPorId(Guid id)
         {
-            return _context.Filme.Any(f => f.IdFilme == filmeId);
+            return _context.Avaliacoes
+                .Include(a => a.Usuario)
+                .FirstOrDefault(a => a.Id == id);
         }
 
-        public bool UsuarioJaAvaliou(Guid filmeId, Guid usuarioId)
+        // O banco não deixa o mesmo usuário avaliar o mesmo filme duas vezes
+        public bool JaAvaliou(Guid filmeId, Guid usuarioId)
         {
-            return _context.Avaliacao.Any(a => a.FilmeId == filmeId && a.UsuarioId == usuarioId);
+            return _context.Avaliacoes.Any(a => a.FilmeId == filmeId && a.UsuarioId == usuarioId);
         }
 
-        public void Cadastrar(Avaliacao avaliacao)
+        public void Cadastrar(Avaliacoes avaliacao)
         {
-            _context.Avaliacao.Add(avaliacao);
+            avaliacao.Id = Guid.NewGuid();
+            avaliacao.CriadoEm = DateTime.UtcNow;
+
+            _context.Avaliacoes.Add(avaliacao);
             _context.SaveChanges();
-
-            // carrega o Usuario para a resposta poder mostrar o UsuarioNome
-            _context.Entry(avaliacao).Reference(a => a.IdUsuarioNavigation).Load();
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿using API_CINESENAI.DTO;
+using API_CINESENAI.DTO;
 using API_CINESENAI.Interfaces;
 using API_CINESENAI.Models;
 using Microsoft.AspNetCore.Authorization;
@@ -26,7 +26,7 @@ namespace API_CINESENAI.Controllers
         [HttpGet]
         public IActionResult Listar([FromQuery] DateTime? data, [FromQuery] Guid? filmeId)
         {
-            var lista = _sessaoRepository.Listar(data, filmeId).Select(Conversao.Sessao);
+            var lista = _sessaoRepository.Listar(data, filmeId).Select(Conversoes.Sessao);
             return Ok(lista); // 200
         }
 
@@ -34,31 +34,31 @@ namespace API_CINESENAI.Controllers
         [HttpGet("{id}")]
         public IActionResult BuscarPorId(Guid id)
         {
-            Sessao? sessao = _sessaoRepository.BuscarPorId(id);
+            Sessoes? sessao = _sessaoRepository.BuscarPorId(id);
 
             if (sessao == null)
                 return NotFound(new { mensagem = "Sessão não encontrada." }); // 404
 
-            return Ok(Conversao.Sessao(sessao));
+            return Ok(Conversoes.Sessao(sessao));
         }
 
         // GET api/sessoes/{id}/assentos
         [HttpGet("{id}/assentos")]
         public IActionResult ListarAssentos(Guid id)
         {
-            Sessao? sessao = _sessaoRepository.BuscarPorId(id);
+            Sessoes? sessao = _sessaoRepository.BuscarPorId(id);
 
             if (sessao == null)
                 return NotFound(new { mensagem = "Sessão não encontrada." });
 
             var ocupados = _sessaoRepository.AssentosOcupados(id).ToHashSet();
 
-            var lista = _sessaoRepository.AssentosDaSala(sessao.IdSala).Select(a => new AssentoDTO
+            var lista = _sessaoRepository.AssentosDaSala(sessao.SalaId).Select(a => new AssentoDTO
             {
-                Id = a.IdSala,
+                Id = a.Id,
                 Fileira = a.Fileira,
                 Numero = a.Numero,
-                Disponivel = !ocupados.Contains(a.IdSala) // ocupado = está numa reserva ATIVA
+                Disponivel = !ocupados.Contains(a.Id) // ocupado = está numa reserva ATIVA
             });
 
             return Ok(lista);
@@ -83,10 +83,10 @@ namespace API_CINESENAI.Controllers
             if (_sessaoRepository.TemConflito(dto.SalaId, dto.Inicio, dto.Fim))
                 return Conflict(new { mensagem = "Já existe uma sessão nessa sala nesse horário." }); // 409
 
-            var sessao = new Sessao
+            var sessao = new Sessoes
             {
-                IdFilme = dto.FilmeId,
-                IdSala = dto.SalaId,
+                FilmeId = dto.FilmeId,
+                SalaId = dto.SalaId,
                 Inicio = dto.Inicio,
                 Fim = dto.Fim,
                 Preco = dto.Preco
@@ -94,8 +94,8 @@ namespace API_CINESENAI.Controllers
 
             _sessaoRepository.Cadastrar(sessao);
 
-            // Busca de novo para trazer o filme e a sala junto                     //DESCOBRIR ESSE ID
-            return StatusCode(201, Conversao.Sessao(_sessaoRepository.BuscarPorId(sessao.Id)!)); // 201
+            // Busca de novo para trazer o filme e a sala junto
+            return StatusCode(201, Conversoes.Sessao(_sessaoRepository.BuscarPorId(sessao.Id)!)); // 201
         }
 
         // DELETE api/sessoes/{id}

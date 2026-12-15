@@ -11,7 +11,7 @@ namespace API_CINESENAI.Repositories
         private readonly CineSenaiContext _context;
 
         // Gera e confere o hash da senha (já vem no ASP.NET, sem pacote extra)
-        private readonly PasswordHasher<Usuario> _hasher = new();
+        private readonly PasswordHasher<Usuarios> _hasher = new();
 
         public UsuarioRepository(CineSenaiContext context)
         {
@@ -19,26 +19,26 @@ namespace API_CINESENAI.Repositories
         }
 
         // SELECT * FROM usuarios
-        public List<Usuario> ListarTodos()
+        public List<Usuarios> ListarTodos()
         {
-            return _context.Usuario.ToList();
+            return _context.Usuarios.ToList();
         }
 
         // SELECT * FROM usuarios WHERE id = @id
-        public Usuario? BuscarPorId(Guid id)
+        public Usuarios? BuscarPorId(Guid id)
         {
-            return _context.Usuario.Find(id);
+            return _context.Usuarios.Find(id);
         }
 
-        public Usuario? BuscarPorEmail(string email)
+        public Usuarios? BuscarPorEmail(string email)
         {
-            return _context.Usuario.FirstOrDefault(u => u.Email == email);
+            return _context.Usuarios.FirstOrDefault(u => u.Email == email);
         }
 
         // Busca pelo e-mail e confere se a senha bate com o hash salvo
-        public Usuario? Autenticar(string email, string senha)
+        public Usuarios? Autenticar(string email, string senha)
         {
-            Usuario? usuario = BuscarPorEmail(email);
+            Usuarios? usuario = BuscarPorEmail(email);
 
             if (usuario == null)
                 return null;
@@ -55,20 +55,20 @@ namespace API_CINESENAI.Repositories
         }
 
         // INSERT INTO usuarios
-        public void Cadastrar(Usuario usuario, string senha)
+        public void Cadastrar(Usuarios usuario, string senha)
         {
-            usuario.IdUsuario = Guid.NewGuid();         // o banco não gera o id sozinho
+            usuario.Id = Guid.NewGuid();         // o banco não gera o id sozinho
             usuario.CriadoEm = DateTime.Now;
             usuario.SenhaHash = _hasher.HashPassword(usuario, senha);
 
-            _context.Usuario.Add(usuario);
+            _context.Usuarios.Add(usuario);
             _context.SaveChanges();
         }
 
         // UPDATE usuarios SET ... WHERE id = @id
-        public void Atualizar(Guid id, Usuario usuario, string senha)
+        public void Atualizar(Guid id, Usuarios usuario, string senha)
         {
-            Usuario? encontrado = _context.Usuario.Find(id);
+            Usuarios? encontrado = _context.Usuarios.Find(id);
 
             if (encontrado != null)
             {
@@ -84,11 +84,23 @@ namespace API_CINESENAI.Repositories
         // DELETE FROM usuarios WHERE id = @id
         public void Deletar(Guid id)
         {
-            Usuario? encontrado = _context.Usuario.Find(id);
+            Usuarios? encontrado = _context.Usuarios.Find(id);
 
             if (encontrado != null)
             {
-                _context.Usuario.Remove(encontrado);
+                _context.Usuarios.Remove(encontrado);
+                _context.SaveChanges();
+            }
+        }
+
+        // UPDATE usuarios SET cargo = 'ADMIN' WHERE id = @id
+        public void Promover(Guid id)
+        {
+            Usuarios? encontrado = _context.Usuarios.Find(id);
+
+            if (encontrado != null)
+            {
+                encontrado.Cargo = "ADMIN";
                 _context.SaveChanges();
             }
         }

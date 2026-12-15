@@ -1,4 +1,4 @@
-﻿namespace API_CINESENAI.DTO
+namespace API_CINESENAI.DTO
 {
     // ENTRADA: o front manda só os ids do filme e da sala
     public class SessaoCadastroDTO

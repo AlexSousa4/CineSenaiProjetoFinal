@@ -1,18 +1,20 @@
 using API_CINESENAI.Models;
-using static System.Net.WebRequestMethods;
 
 namespace API_CINESENAI.Interfaces
 {
-    /// <summary>Contrato do CRUD de usuário: diz O QUE existe, sem implementar.</summary>
+    /// <summary>Contrato do CRUD de filmes.</summary>
     public interface IFilmeRepository
     {
-        List<Filme> ListarTodos();
+        List<Filmes> ListarTodos();
 
-        Filme? BuscarPorId(Guid id);
+        Filmes? BuscarPorId(Guid id);
 
-        void Atualizar(Guid id, Filme filme);
+        void Cadastrar(Filmes filme);
+
+        void Atualizar(Guid id, Filmes filme);
 
         void Deletar(Guid id);
-        void Cadastrar(Filme filme);
+
+        void AtualizarPoster(Guid id, string? urlPoster);
     }
 }

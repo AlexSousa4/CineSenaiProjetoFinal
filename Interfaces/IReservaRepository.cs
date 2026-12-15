@@ -1,17 +1,18 @@
-﻿using API_CINESENAI.DTO;
 using API_CINESENAI.Models;
 
 namespace API_CINESENAI.Interfaces
 {
-    public interface IReservasRepository
+    /// <summary>Contrato das reservas (os assentos ficam na tabela reserva_assentos).</summary>
+    public interface IReservaRepository
     {
-        List<Reserva> ListarTodos();
+        List<Reservas> ListarPorUsuario(Guid usuarioId);
 
-        Reserva? BuscarPorId(Guid id);
+        List<Reservas> ListarTodas();
 
-        void Cadastrar(Guid usuarioId, Reserva reserva);
+        Reservas? BuscarPorId(Guid id);
 
-        void Deletar(Guid id);
-        object Cadastrar(Guid usuarioId, ReservaDTO.ReservaCadastroDTO dto);
+        Reservas Cadastrar(Guid usuarioId, Guid sessaoId, decimal preco, List<Guid> assentoIds);
+
+        void Cancelar(Guid id);
     }
 }

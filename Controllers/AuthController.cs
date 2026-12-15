@@ -27,7 +27,7 @@ namespace API_CINESENAI.Controllers
         [HttpPost("login")]
         public IActionResult Login(LoginDTO login)
         {
-            Usuario? usuario = _usuarioRepository.Autenticar(login.Email, login.Senha);
+            Usuarios? usuario = _usuarioRepository.Autenticar(login.Email, login.Senha);
 
             if (usuario == null)
                 return Unauthorized(new { mensagem = "E-mail ou senha inválidos." }); // 401
@@ -45,7 +45,7 @@ namespace API_CINESENAI.Controllers
             if (_usuarioRepository.BuscarPorEmail(dto.Email) != null)
                 return Conflict(new { mensagem = "E-mail já cadastrado." }); // 409
 
-            var usuario = new Usuario
+            var usuario = new Usuarios
             {
                 Nome = dto.Nome,
                 Email = dto.Email,
@@ -57,11 +57,11 @@ namespace API_CINESENAI.Controllers
         }
 
         // Monta o token (claims id e tipo) e a resposta que o front espera
-        private AuthRespostaDTO GerarResposta(Usuario usuario)
+        private AuthRespostaDTO GerarResposta(Usuarios usuario)
         {
             var claims = new List<Claim>
             {
-                new Claim("id", usuario.IdUsuario.ToString()),
+                new Claim("id", usuario.Id.ToString()),
                 new Claim("tipo", usuario.Cargo) // usado no [Authorize(Roles = "ADMIN")]
             };
 

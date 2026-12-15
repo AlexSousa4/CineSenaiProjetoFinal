@@ -1,13 +1,13 @@
-﻿using API_CINESENAI.Contexts;
+using API_CINESENAI.Contexts;
 using API_CINESENAI.Interfaces;
 using API_CINESENAI.Models;
-using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace API_CINESENAI.Repositories
 {
-    public class ReservaRepository : IReservasRepository
+    /// <summary>Reservas: grava em reservas + reserva_assentos e cancela sem apagar.</summary>
+    public class ReservaRepository : IReservaRepository
     {
-
         private readonly CineSenaiContext _context;
 
         public ReservaRepository(CineSenaiContext context)
@@ -15,32 +15,70 @@ namespace API_CINESENAI.Repositories
             _context = context;
         }
 
-        public Reserva? BuscarPorId(string id)
+        // Tudo que o ReservaCompletaDTO precisa
+        private IQueryable<Reservas> ConsultaCompleta()
         {
-            return _context.Reserva.Find(id);
+            return _context.Reservas
+                .Include(r => r.Usuario)                          // usuarioNome
+                .Include(r => r.Assento)                          // reserva_assentos
+                .Include(r => r.Sessao).ThenInclude(s => s.Filme) // filme dentro da sessão
+                .Include(r => r.Sessao).ThenInclude(s => s.Sala); // sala dentro da sessão
         }
 
-        public void Cadastrar(Reserva reserva)
+        public List<Reservas> ListarPorUsuario(Guid usuarioId)
         {
-            reserva.ReservaId = Guid.NewGuid();
-
-            _context.Reserva.Add(reserva);
-            _context.SaveChanges();
+            return ConsultaCompleta()
+                .Where(r => r.UsuarioId == usuarioId)
+                .OrderByDescending(r => r.CriadoEm)
+                .ToList();
         }
 
-        public void Deletar(string id)
+        public List<Reservas> ListarTodas()
         {
-            Reserva? encontrado = _context.Reserva.Find(id);
-            if(encontrado != null )
+            return ConsultaCompleta()
+                .OrderByDescending(r => r.CriadoEm)
+                .ToList();
+        }
+
+        public Reservas? BuscarPorId(Guid id)
+        {
+            return ConsultaCompleta().FirstOrDefault(r => r.Id == id);
+        }
+
+        // INSERT INTO reservas + INSERT INTO reserva_assentos (um por assento)
+        public Reservas Cadastrar(Guid usuarioId, Guid sessaoId, decimal preco, List<Guid> assentoIds)
+        {
+            var reserva = new Reservas
             {
-                _context.Reservas.Remove(encontrado);
+                Id = Guid.NewGuid(),
+                UsuarioId = usuarioId,
+                SessaoId = sessaoId,
+                Status = "ATIVA",
+                PrecoUnitario = preco,
+                CriadoEm = DateTime.UtcNow
+            };
+
+            // Busca os assentos escolhidos e liga na reserva
+            var assentos = _context.Assentos.Where(a => assentoIds.Contains(a.Id)).ToList();
+            foreach (var assento in assentos)
+                reserva.Assento.Add(assento); // o EF grava na reserva_assentos
+
+            _context.Reservas.Add(reserva);
+            _context.SaveChanges();
+
+            return reserva;
+        }
+
+        // Cancelar NÃO apaga: só muda o status
+        public void Cancelar(Guid id)
+        {
+            Reservas? encontrada = _context.Reservas.Find(id);
+
+            if (encontrada != null)
+            {
+                encontrada.Status = "CANCELADA";
                 _context.SaveChanges();
             }
-        }
-
-        public List<Reservas> ListarTodos()
-        {
-            return _context.Reservas.ToList();
         }
     }
 }

@@ -1,12 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
-using static System.Net.WebRequestMethods;
 
 namespace API_CINESENAI.Models;
 
-public partial class Avaliacao
+public partial class Avaliacoes
 {
-    public int IdAvaliacao { get; set; }
+    public Guid Id { get; set; }
 
     public Guid UsuarioId { get; set; }
 
@@ -18,7 +17,7 @@ public partial class Avaliacao
 
     public DateTime CriadoEm { get; set; }
 
-    public virtual Filme IdFilmeNavigation { get; set; } = null!;
+    public virtual Filmes Filme { get; set; } = null!;
 
-    public virtual Usuario IdUsuarioNavigation { get; set; } = null!;
+    public virtual Usuarios Usuario { get; set; } = null!;
 }

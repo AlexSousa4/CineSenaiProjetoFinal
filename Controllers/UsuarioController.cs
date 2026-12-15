@@ -32,7 +32,7 @@ namespace API_CINESENAI.Controllers
         [HttpGet("{id}")]
         public IActionResult BuscarPorId(Guid id)
         {
-            Usuario? usuario = _usuarioRepository.BuscarPorId(id);
+            Usuarios? usuario = _usuarioRepository.BuscarPorId(id);
 
             if (usuario == null)
                 return NotFound(new { mensagem = "Usuário não encontrado." }); // 404
@@ -42,13 +42,13 @@ namespace API_CINESENAI.Controllers
 
         // POST api/usuario  (o cadastro público fica no AuthController)
         [HttpPost]
-        [Authorize(Roles = "ADMIN")] // admin cadastra usuário escolhendo o cargo
+        [AllowAnonymous] // aberto: cadastra escolhendo o cargo
         public IActionResult Cadastrar(UsuarioCadastroDTO dto)
         {
             if (_usuarioRepository.BuscarPorEmail(dto.Email) != null)
                 return Conflict(new { mensagem = "E-mail já cadastrado." }); // 409
 
-            var usuario = new Usuario
+            var usuario = new Usuarios
             {
                 Nome = dto.Nome,
                 Email = dto.Email,
@@ -66,7 +66,7 @@ namespace API_CINESENAI.Controllers
             if (_usuarioRepository.BuscarPorId(id) == null)
                 return NotFound(new { mensagem = "Usuário não encontrado." });
 
-            var usuario = new Usuario
+            var usuario = new Usuarios
             {
                 Nome = dto.Nome,
                 Email = dto.Email,
@@ -98,9 +98,9 @@ namespace API_CINESENAI.Controllers
         }
 
         // Converte a entidade para o DTO de resposta (esconde a senha)
-        private static UsuarioRespostaDTO ParaResposta(Usuario u) => new()
+        private static UsuarioRespostaDTO ParaResposta(Usuarios u) => new()
         {
-            Id = u.IdUsuario,
+            Id = u.Id,
             Nome = u.Nome,
             Email = u.Email,
             Cargo = u.Cargo,

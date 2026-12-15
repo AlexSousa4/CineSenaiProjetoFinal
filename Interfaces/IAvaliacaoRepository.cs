@@ -1,12 +1,16 @@
-﻿using API_CINESENAI.Models;
+using API_CINESENAI.Models;
 
 namespace API_CINESENAI.Interfaces
 {
+    /// <summary>Contrato das avaliações de filmes.</summary>
     public interface IAvaliacaoRepository
     {
-        List<Avaliacao> ListarPorFilme(Guid filmeId);
-        bool FilmeExiste(Guid filmeId);
-        bool UsuarioJaAvaliou(Guid filmeId, Guid usuarioId);
-        void Cadastrar(Avaliacao avaliacao);
+        List<Avaliacoes> ListarPorFilme(Guid filmeId);
+
+        Avaliacoes? BuscarPorId(Guid id);
+
+        bool JaAvaliou(Guid filmeId, Guid usuarioId);
+
+        void Cadastrar(Avaliacoes avaliacao);
     }
 }

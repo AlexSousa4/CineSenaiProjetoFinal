@@ -1,5 +1,6 @@
-﻿namespace API_CINESENAI.DTO
+namespace API_CINESENAI.DTO
 {
+    // ENTRADA (POST e PUT): sem Id, porque quem gera é a API
     public class FilmeCadastroDTO
     {
         public string Titulo { get; set; } = null!;
@@ -20,4 +21,3 @@
         public string? UrlPoster { get; set; }
     }
 }
-
