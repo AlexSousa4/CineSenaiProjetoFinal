@@ -9,7 +9,7 @@ public partial class Reserva
 
     public int IdSessao { get; set; }
 
-    public int IdUsuario { get; set; }
+    public Guid IdUsuario { get; set; }
 
     public string Status { get; set; } = null!;
 

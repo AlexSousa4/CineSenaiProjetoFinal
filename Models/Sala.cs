@@ -11,7 +11,7 @@ public partial class Sala
 
     public int Fileiras { get; set; }
 
-    public int AssentosPorFileira { get; set; }
+    public int  AssentosPorFileira { get; set; }
 
     public int TotalAssentos { get; set; }
 

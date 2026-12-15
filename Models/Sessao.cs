@@ -7,7 +7,7 @@ public partial class Sessao
 {
     public int IdSessao { get; set; }
 
-    public int IdFilme { get; set; }
+    public Guid IdFilme { get; set; }
 
     public int IdSala { get; set; }
 

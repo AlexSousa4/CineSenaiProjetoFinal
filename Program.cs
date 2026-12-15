@@ -33,6 +33,8 @@ builder.Services.AddSwaggerGen(options =>
 builder.Services.AddDbContext<CineSenaiContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("CineSenai")));
 
+builder.Services.AddScoped<ISalaRepository, SalaRepository>();
+
 // Repositórios (injeção de dependência)
 builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
 builder.Services.AddScoped<IAvaliacaoRepository, AvaliacaoRepository>();
