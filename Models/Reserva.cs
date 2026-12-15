@@ -7,7 +7,7 @@ public partial class Reserva
 {
     public int ReservaId { get; set; }
 
-    public int IdSessao { get; set; }
+    public Guid IdSessao { get; set; }
 
     public int IdUsuario { get; set; }
 

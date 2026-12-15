@@ -2,21 +2,23 @@
 
 namespace API_CINESENAI.Interfaces
 {
+    /// <summary>Contrato das sessões e dos assentos de cada sessão.</summary>
     public interface ISessaoRepository
     {
-        List<Sessao> ListarTodasSessoes();
+        List<Sessao> Listar(DateTime? data, Guid? filmeId);
 
-        Sessao? BuscarFilmePorID(Guid id);
-        Sessao BuscarSessaoPorID(Guid id);
+        Sessao? BuscarPorId(Guid id);
 
-        Sessao BuscarAssentos(Assento assento);
+        bool TemConflito(Guid salaId, DateTime inicio, DateTime fim);
 
-        void CriarSessoes (Filme id, Sala idSala, Sessao inicioSessao, Sessao fimSessao, Sessao preco );
+        bool TemReservas(Guid id);
 
-        void Atualizar(int id, Filme filme);
+        List<Assento> AssentosDaSala(Guid salaId);
 
-        void DeletarSessao(int id);
+        List<Guid> AssentosOcupados(Guid sessaoId);
 
-        
+        void Cadastrar(Sessao sessao);
+
+        void Deletar(Guid id);
     }
 }

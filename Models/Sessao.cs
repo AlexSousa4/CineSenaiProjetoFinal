@@ -5,11 +5,11 @@ namespace API_CINESENAI.Models;
 
 public partial class Sessao
 {
-    public int IdSessao { get; set; }
+    public Guid IdSessao { get; set; }
 
-    public int IdFilme { get; set; }
+    public Guid IdFilme { get; set; }
 
-    public int IdSala { get; set; }
+    public Guid IdSala { get; set; }
 
     public DateTime Inicio { get; set; }
 
