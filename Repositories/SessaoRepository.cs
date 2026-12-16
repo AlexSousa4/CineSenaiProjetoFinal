@@ -5,7 +5,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace API_CINESENAI.Repositories
 {
-    /// <summary>Sessões (sempre trazendo filme e sala) e assentos ocupados.</summary>
     public class SessaoRepository : ISessaoRepository
     {
         private readonly CineSenaiContext _context;
@@ -14,8 +13,6 @@ namespace API_CINESENAI.Repositories
         {
             _context = context;
         }
-
-        // Filtros opcionais: ?data=2026-12-20 e ?filmeId=...
         public List<Sessoes> Listar(DateTime? data, Guid? filmeId)
         {
             var consulta = _context.Sessoes
@@ -42,8 +39,6 @@ namespace API_CINESENAI.Repositories
                 .Include(s => s.Sala)
                 .FirstOrDefault(s => s.Id == id);
         }
-
-        // Já existe sessão na mesma sala nesse horário?
         public bool TemConflito(Guid salaId, DateTime inicio, DateTime fim)
         {
             return _context.Sessoes.Any(s => s.SalaId == salaId && s.Inicio < fim && s.Fim > inicio);
@@ -61,8 +56,6 @@ namespace API_CINESENAI.Repositories
                 .OrderBy(a => a.Fileira).ThenBy(a => a.Numero)
                 .ToList();
         }
-
-        // Ids dos assentos que estão em reservas ATIVAS desta sessão
         public List<Guid> AssentosOcupados(Guid sessaoId)
         {
             return _context.Reservas
