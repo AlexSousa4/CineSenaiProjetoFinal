@@ -53,6 +53,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
+builder.Services.AddScoped<IFilmeRepository, FilmeRepository>();
+
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
